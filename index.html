@@ -1,0 +1,511 @@
+<!DOCTYPE html> 
+ <html lang="en"> 
+ <head> 
+   <meta charset="UTF-8" /> 
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+   <title>Jhon Paul Sto Domingo | Portfolio</title> 
+   <!-- Modern Fonts --> 
+   <link rel="preconnect" href="https://fonts.googleapis.com"> 
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"> 
+   <style> 
+     :root { 
+       --primary: #2563eb; 
+       --primary-dark: #1e40af; 
+       --text-dark: #1f2937; 
+       --text-light: #6b7280; 
+       --bg-light: #f3f4f6; 
+       --bg-white: #ffffff; 
+       --bg-dark: #111827; 
+       --transition: all 0.3s ease; 
+     } 
+ 
+     * { 
+       margin: 0; 
+       padding: 0; 
+       box-sizing: border-box; 
+       font-family: 'Poppins', sans-serif; 
+       scroll-behavior: smooth; 
+     } 
+ 
+     body { 
+       line-height: 1.6; 
+       color: var(--text-dark); 
+       background-color: var(--bg-white); 
+     } 
+ 
+     /* HEADER */ 
+     header { 
+       background: rgba(17, 24, 39, 0.95); 
+       backdrop-filter: blur(10px); 
+       color: #fff; 
+       padding: 15px 40px; 
+       position: sticky; 
+       top: 0; 
+       z-index: 1000; 
+       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+     } 
+ 
+     nav { 
+       display: flex; 
+       justify-content: space-between; 
+       align-items: center; 
+       max-width: 1200px; 
+       margin: 0 auto; 
+     } 
+ 
+     nav h2 { 
+       font-size: 1.5rem; 
+       background: linear-gradient(to right, #60a5fa, #a78bfa); 
+       -webkit-background-clip: text; 
+       -webkit-text-fill-color: transparent; 
+     } 
+ 
+     nav ul { 
+       list-style: none; 
+       display: flex; 
+       gap: 30px; 
+     } 
+ 
+     nav a { 
+       color: #d1d5db; 
+       text-decoration: none; 
+       font-weight: 500; 
+       transition: var(--transition); 
+       position: relative; 
+     } 
+ 
+     nav a:hover { 
+       color: #fff; 
+     } 
+ 
+     nav a::after { 
+       content: ''; 
+       position: absolute; 
+       width: 0; 
+       height: 2px; 
+       bottom: -4px; 
+       left: 0; 
+       background-color: var(--primary); 
+       transition: var(--transition); 
+     } 
+ 
+     nav a:hover::after { 
+       width: 100%; 
+     } 
+ 
+     section { 
+       padding: 100px 20px; 
+       min-height: 100vh; 
+     } 
+ 
+     /* HOME */ 
+     #home { 
+       display: flex; 
+       flex-direction: column; 
+       justify-content: center; 
+       align-items: center; 
+       text-align: center; 
+       background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); 
+       position: relative; 
+       overflow: hidden; 
+     } 
+ 
+     #home::before { 
+       content: ''; 
+       position: absolute; 
+       width: 400px; 
+       height: 400px; 
+       background: rgba(37, 99, 235, 0.1); 
+       border-radius: 50%; 
+       top: -100px; 
+       left: -100px; 
+       z-index: 0; 
+     } 
+ 
+     #home::after { 
+       content: ''; 
+       position: absolute; 
+       width: 300px; 
+       height: 300px; 
+       background: rgba(167, 139, 250, 0.1); 
+       border-radius: 50%; 
+       bottom: -50px; 
+       right: -50px; 
+       z-index: 0; 
+     } 
+ 
+     .home-content { 
+       z-index: 1; 
+       animation: fadeIn 1s ease-out; 
+     } 
+ 
+     #home h1 { 
+       font-size: 3.5rem; 
+       font-weight: 700; 
+       margin-bottom: 10px; 
+       color: var(--text-dark); 
+       letter-spacing: -1px; 
+     } 
+ 
+     #home p { 
+       font-size: 1.5rem; 
+       color: var(--text-light); 
+       margin-bottom: 30px; 
+       font-weight: 300; 
+     } 
+ 
+     .profile-img { 
+       width: 200px; 
+       height: 200px; 
+       border-radius: 50%; 
+       object-fit: cover; 
+       border: 5px solid #fff; 
+       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); 
+       transition: var(--transition); 
+       background: #ccc; 
+     } 
+ 
+     .profile-img:hover { 
+       transform: scale(1.05); 
+       box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25); 
+     } 
+ 
+     .btn { 
+       display: inline-block; 
+       padding: 12px 30px; 
+       background-color: var(--primary); 
+       color: #fff; 
+       text-decoration: none; 
+       border-radius: 50px; 
+       font-weight: 600; 
+       margin-top: 20px; 
+       transition: var(--transition); 
+       box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3); 
+     } 
+ 
+     .btn:hover { 
+       background-color: var(--primary-dark); 
+       transform: translateY(-2px); 
+       box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4); 
+     } 
+ 
+     /* ABOUT */ 
+     #about { 
+       background: var(--bg-white); 
+     } 
+ 
+     .about-container { 
+       max-width: 1000px; 
+       margin: auto; 
+       display: grid; 
+       grid-template-columns: 1fr 1fr; 
+       gap: 50px; 
+       align-items: center; 
+     } 
+ 
+     .section-title { 
+       font-size: 2.5rem; 
+       text-align: center; 
+       margin-bottom: 60px; 
+       position: relative; 
+       display: inline-block; 
+       width: 100%; 
+     } 
+ 
+     .section-title::after { 
+       content: ''; 
+       display: block; 
+       width: 60px; 
+       height: 4px; 
+       background: var(--primary); 
+       margin: 10px auto 0; 
+       border-radius: 2px; 
+     } 
+ 
+     .about-info h3 { 
+       font-size: 1.8rem; 
+       margin-bottom: 20px; 
+       color: var(--primary); 
+     } 
+ 
+     .about-info p { 
+       margin: 12px 0; 
+       color: var(--text-light); 
+       font-size: 1.1rem; 
+     } 
+ 
+     .about-info strong { 
+       color: var(--text-dark); 
+       font-weight: 600; 
+       width: 100px; 
+       display: inline-block; 
+     } 
+ 
+     .about-img { 
+       width: 100%; 
+       height: 400px; 
+       object-fit: cover; 
+       border-radius: 20px; 
+       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); 
+       transition: var(--transition); 
+       background: #e0e0e0; 
+     } 
+ 
+     .about-img:hover { 
+       transform: translateY(-5px); 
+     } 
+ 
+     /* PROJECTS */ 
+     #projects { 
+       background: var(--bg-light); 
+     } 
+ 
+     .projects-container { 
+       display: grid; 
+       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+       gap: 30px; 
+       max-width: 1200px; 
+       margin: auto; 
+     } 
+ 
+     .project-card { 
+       background: var(--bg-white); 
+       padding: 0; 
+       border-radius: 15px; 
+       overflow: hidden; 
+       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+       transition: var(--transition); 
+       border: 1px solid #e5e7eb; 
+     } 
+ 
+     .project-card:hover { 
+       transform: translateY(-10px); 
+       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); 
+     } 
+ 
+     .project-img { 
+       width: 100%; 
+       height: 200px; 
+       object-fit: cover; 
+       transition: var(--transition); 
+       background: #d9d9d9; 
+       margin-bottom: 0; 
+       border-radius: 0; 
+     } 
+ 
+     .project-card:hover .project-img { 
+       transform: scale(1.05); 
+     } 
+ 
+     .project-info { 
+       padding: 20px; 
+     } 
+ 
+     .project-info h4 { 
+       font-size: 1.2rem; 
+       margin-bottom: 10px; 
+       color: var(--text-dark); 
+     } 
+ 
+     .project-info p { 
+      color: var(--text-light); 
+      font-size: 0.9rem; 
+      margin-bottom: 15px; 
+    } 
+ 
+     /* FOOTER */ 
+     footer { 
+       background: var(--bg-dark); 
+       color: #fff; 
+       text-align: center; 
+       padding: 50px 20px; 
+     } 
+ 
+     footer p { 
+       margin-bottom: 15px; 
+       color: #9ca3af; 
+     } 
+ 
+     .social-links { 
+       display: flex; 
+       justify-content: center; 
+       gap: 20px; 
+       flex-wrap: wrap; 
+     } 
+ 
+     .social-links a { 
+       color: #fff; 
+       text-decoration: none; 
+       padding: 8px 16px; 
+       border: 1px solid #374151; 
+       border-radius: 50px; 
+       transition: var(--transition); 
+       font-size: 0.9rem; 
+     } 
+ 
+     .social-links a:hover { 
+       background: var(--primary); 
+       border-color: var(--primary); 
+       transform: translateY(-3px); 
+     } 
+ 
+     /* Responsive Design */ 
+     @media (max-width: 768px) { 
+       #home h1 { 
+         font-size: 2.5rem; 
+       } 
+ 
+       .about-container { 
+         grid-template-columns: 1fr; 
+         text-align: center; 
+       } 
+ 
+       .about-img { 
+         order: -1; 
+         margin-bottom: 30px; 
+         height: 300px; 
+       } 
+ 
+       .about-info strong { 
+         width: auto; 
+         margin-right: 10px; 
+       } 
+ 
+       nav ul { 
+         display: none; /* Simple hide for mobile, normally would be a hamburger menu */ 
+       } 
+        
+       nav { 
+           justify-content: center; 
+       } 
+     } 
+ 
+     @keyframes fadeIn { 
+       from { opacity: 0; transform: translateY(20px); } 
+       to { opacity: 1; transform: translateY(0); } 
+     } 
+   </style> 
+ </head> 
+ <body> 
+ 
+   <header> 
+     <nav> 
+       <h2>Jhon Paul Sto Domingo</h2> 
+       <ul> 
+         <li><a href="#home">Home</a></li> 
+         <li><a href="#about">About</a></li> 
+         <li><a href="#projects">Projects</a></li> 
+       </ul> 
+     </nav> 
+   </header> 
+ 
+   <!-- HOME --> 
+   <section id="home"> 
+     <div class="home-content"> 
+       <!-- Put your profile image in the 'images' folder and name it 'profile.jpg' --> 
+       <img src="images/profile.jpg" alt="Profile Image" class="profile-img" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex'"> 
+       <div class="profile-placeholder" style="display:none; width:200px; height:200px; border-radius:50%; background:#ccc; margin:0 auto 30px; align-items:center; justify-content:center; color:#666; border:5px solid #fff;">Image not found</div> 
+        
+       <h1>Jhon Paul Sto Domingo</h1> 
+       <p>"Never Give Up"</p> 
+       <a href="#projects" class="btn">View My Work</a> 
+     </div> 
+   </section> 
+ 
+   <!-- ABOUT --> 
+   <section id="about"> 
+     <h2 class="section-title">About Me</h2> 
+     <div class="about-container"> 
+       <div class="about-image-wrapper"> 
+         <!-- Put your about image in the 'images' folder and name it 'about.jpg' --> 
+         <img src="images/about.jpg" alt="About Section Image" class="about-img" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex'"> 
+         <div class="about-image-placeholder" style="display:none; width:100%; height:400px; background:#e0e0e0; align-items:center; justify-content:center; color:#777; border-radius:20px;">Image not found</div> 
+       </div> 
+        
+       <div class="about-info"> 
+         <h3>Personal Details</h3> 
+         <p><strong>Name:</strong> Jhon Paul A. Sto Domingo</p> 
+         <p><strong>Age:</strong> 21 years old</p> 
+         <p><strong>Address:</strong> Brgy. Bangyas, Calauan, Laguna</p> 
+         <p><strong>University:</strong> Laguna State Polytechnic University</p> 
+         <p><strong>Course:</strong> Bachelor of Science in Information Technology</p> 
+         <a href="#contact" class="btn" style="margin-top: 20px;">Contact Me</a> 
+       </div> 
+     </div> 
+   </section> 
+ 
+   <!-- PROJECTS --> 
+   <section id="projects"> 
+     <h2 class="section-title">My Projects</h2> 
+     <div class="projects-container"> 
+       <!-- Project 1 --> 
+       <div class="project-card"> 
+         <img src="images/project1.jpg" alt="Project 1" class="project-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Project+1'"> 
+         <div class="project-info"> 
+           <h4>Beastling Ecommerce Project</h4> 
+           <p>A web-based eCommerce design focused on product display and smooth user shopping experience.</p> 
+        </div> 
+      </div> 
+       
+      <!-- Project 2 --> 
+      <div class="project-card"> 
+        <img src="images/project2.jpg" alt="Project 2" class="project-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Project+2'"> 
+        <div class="project-info"> 
+          <h4>Beastling Ecommerce Mobile</h4> 
+          <p>A mobile UI version of the Beastling eCommerce platform designed for easy navigation and usability.</p> 
+        </div> 
+      </div> 
+       
+      <!-- Project 3 --> 
+      <div class="project-card"> 
+        <img src="images/project3.jpg" alt="Project 3" class="project-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Project+3'"> 
+        <div class="project-info"> 
+          <h4>Fowl Play Mobile U1</h4> 
+          <p>A mobile application UI designed to help customers order foods online.</p> 
+        </div> 
+      </div> 
+       
+      <!-- Project 4 --> 
+      <div class="project-card"> 
+        <img src="images/project4.jpg" alt="Project 4" class="project-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Project+4'"> 
+        <div class="project-info"> 
+          <h4>ICU Later Mobile UI</h4> 
+          <p>A healthcare mobile UI that allows users to find doctors and schedule appointments easily.</p> 
+        </div> 
+      </div> 
+       
+      <!-- Project 5 --> 
+      <div class="project-card"> 
+        <img src="images/project5.jpg" alt="Project 5" class="project-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Project+5'"> 
+        <div class="project-info"> 
+          <h4>PluggedIn Web UI</h4> 
+          <p>A modern web interface designed to present digital products with clean and organized layout.</p> 
+        </div> 
+      </div> 
+       
+      <!-- Project 6 --> 
+      <div class="project-card"> 
+        <img src="images/project6.jpg" alt="Project 6" class="project-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Project+6'"> 
+        <div class="project-info"> 
+          <h4>SSS Design UI</h4> 
+          <p>A UI design concept that improves accessibility and organization of online government services.</p> 
+        </div> 
+      </div> 
+     </div> 
+   </section> 
+ 
+   <!-- FOOTER --> 
+   <footer id="contact"> 
+     <p>Connect with me</p> 
+     <div class="social-links"> 
+       <a href="https://www.facebook.com/jhonpaul.stodomingo.3" target="_blank">Facebook</a> 
+       <a href="https://www.instagram.com/nescio_quid11?igsh=OTJrNTR2cmoxcnNo" target="_blank">Instagram</a> 
+       <a href="mailto:jhonpaulstodomingo21@gmail.com">jhonpaulstodomingo21@gmail.com</a> 
+       <a href="tel:+639633624846">+639633624846</a> 
+     </div> 
+     <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.7;">&copy; 2026 Jhon Paul Sto Domingo. All Rights Reserved.</p> 
+   </footer> 
+ 
+ </body> 
+ </html>
